@@ -15,27 +15,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-
-      # Stats card, stored in this repository instead of loaded from a public server
-      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: stats
-          options: username=docimin&theme=algolia&show_icons=true
-          path: github-stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          core_version: "2.3.1"
-          fail_on_error: "true"
-      - name: Save stats card
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add github-stats.svg
-          git diff --cached --quiet || { git commit -m "chore: update stats card [skip ci]" && git push; }
-
-      # Runs even if the stats card could not be updated
       - uses: gh-metrics/metrics@0252603d89e89b96f0413c3cb6b0649b64387ba9 # 3.35.0-beta
-        if: ${{ !cancelled() }}
         with:
           # Your GitHub token
           # The following scopes are required:
